@@ -23,7 +23,7 @@ test('replanning with AI cannot rewrite the executed prefix',()=>{
  const before=simulate(c,POLICIES[0]);for(const e of before.epochs.filter(e=>e.end<=120)){const match=r.best.epochs.find(x=>x.start===e.start);assert.deepEqual(match.final,e.final);}
 });
 async function serve(options,fn){const server=createAiServer(options);await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));try{await fn('http://127.0.0.1:'+server.address().port);}finally{await new Promise(resolve=>server.close(resolve));}}
-test('missing credentials are explicit and cross-origin requests are rejected',async()=>serve({env:{}},async base=>{
+test('missing credentials are explicit and cross-origin requests are rejected',async()=>serve({env:{AI_PROVIDER:'openai'}},async base=>{
  assert.equal((await (await fetch(base+'/api/ai/status')).json()).connected,false);
  const r=await fetch(base+'/api/ai/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});assert.equal(r.status,503);
  assert.equal((await fetch(base+'/api/ai/status',{headers:{Origin:'https://unrelated.example'}})).status,403);

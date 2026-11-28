@@ -7,6 +7,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "ai:server": "node --env-file-if-exists=.env server/aiServer.mjs",
+    "ollama:setup": "node --env-file-if-exists=.env scripts/ollama.mjs setup",
+    "ollama:start": "node --env-file-if-exists=.env scripts/ollama.mjs serve",
     "build": "vite build",
     "test": "node --test tests/*.test.js",
     "build:demo": "node build-demo.mjs"
