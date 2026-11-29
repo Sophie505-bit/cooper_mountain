@@ -39,7 +39,7 @@
 .cm-app [data-slot=select-trigger]:disabled {
   background: #3b5262; color: #e2eaf0; opacity: 1; border-color: #718895;
 }
-.cm-app .production-plot .recharts-cartesian-axis-tick-value { fill: #e1eef5; }
+.cm-app .production-plot .recharts-cartesian-axis-tick-value { fill: #e1eef5 !important; /* Recharts sets the tick fill inline. */ }
 .cm-app .chat-window { background: #223f52; }
 
 .cm-app .work-list > div { color: var(--subtext); }
@@ -47,5 +47,6 @@
 [data-slot=select-content] { background: #25455b; }
 .cm-app .dial-face b { background: #d4e6ee; color: #112f44; }
 .cm-app .production-plot { background: #28485b; }
+
 
 
