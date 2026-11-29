@@ -13,3 +13,38 @@
 .night-study,.incident-summary {padding:16px;margin:16px 0;background:#173e3b;border:1px solid #77988b;border-radius:14px;color:#effdf5}
 .night-study h3,.incident-summary h3 {margin:0 0 6px}.night-study p,.incident-summary p{margin:4px 0 12px}.night-study table{width:100%;text-align:left}.night-study th,.night-study td{padding:8px}
 @media(max-width:760px){.cm-app:not(.view-factory),.cm-app.in-subview{padding-top:70px}.cm-desk{padding:12px;gap:10px}.cm-app .spatial-header{max-width:98vw}.cm-app .spatial-header nav{min-width:0}}
+/* Opaque surfaces keep label contrast stable over the moving factory. */
+:root {
+  --glass-window: #29465a;
+  --glass-nav: #304e61;
+  --glass-tile: #28485b;
+  --glass-light: #d4e6ee;
+  --glass-ice: #d3eff4;
+}
+.cm-app .variant-top > span {
+  background: #edf6f2;
+  color: #204437;
+}
+.cm-app .recommended .variant-top > span,
+.cm-app .badge.good, .cm-app .product-chip.p0 {
+  background: #d8f2e4;
+  color: #174d39;
+}
+.cm-app .badge { background: #e4eef4; color: #284456; }
+.cm-app .badge.warn { background: #fff0d6; color: #67400b; }
+.cm-app .product-chip.p1 { background: #dfedfc; color: #264869; }
+.cm-app .product-chip.p2 { background: #eee6fa; color: #50396b; }
+.cm-app .spatial-header nav button:not([aria-current]) { color: #f1f7fc; }
+.cm-app .approval-bar button:disabled, .cm-app .button:disabled,
+.cm-app [data-slot=select-trigger]:disabled {
+  background: #3b5262; color: #e2eaf0; opacity: 1; border-color: #718895;
+}
+.cm-app .production-plot .recharts-cartesian-axis-tick text { fill: #e1eef5; }
+.cm-app .chat-window { background: #223f52; }
+
+.cm-app .work-list > div { color: var(--subtext); }
+.cm-app .toast, .cm-app .command-menu > div,
+[data-slot=select-content] { background: #25455b; }
+.cm-app .dial-face b { background: #d4e6ee; color: #112f44; }
+.cm-app .production-plot { background: #28485b; }
+
