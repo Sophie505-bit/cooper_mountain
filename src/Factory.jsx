@@ -62,14 +62,46 @@ MACHINES.forEach((m,i)=>{const row=Math.floor(i/8);x=((row%2?7-i%8:i%8)-3.5)*4.9
 function matrix(p,t=0){dummy.position.set(p.a,p.b,p.c);dummy.rotation.set(p.rx,0,p.rz);dummy.scale.set(p.w,p.h,p.d);if(p.motion==='spin')dummy.rotation.z+=t*4;if(p.motion==='stroke')dummy.position.y+=Math.cos(t*4)*.13;if(p.motion==='slide')dummy.position.x+=Math.sin(t*2)*.42;if(p.motion==='feed')dummy.position.x+=(t%2)-1;dummy.updateMatrix();return dummy.matrix}
 for(const group of batches.values()){const mesh=new T.InstancedMesh(group.geo,group.mat,group.items.length);group.items.forEach((p,i)=>{mesh.setMatrixAt(i,matrix(p));if(p.motion)motors.push({mesh,i,p})});mesh.userData.parts=group.items;mesh.castShadow=group.mat!==glass;mesh.receiveShadow=true;scene.add(mesh)}
 
- const home=new T.Vector3(23,31,37);
- camera.position.copy(home);controls.target.set(0,0,0);controls.update();
- let target=null,selected=latest.current.selected,view=latest.current.view;
- const cancel=()=>{target=null};controls.addEventListener('start',cancel);
+ const envelopes=new Map(), partBounds=new T.Box3();
+ for(const {geo,items} of batches.values()){
+   geo.computeBoundingBox();
+   for(const item of items){
+     if(!envelopes.has(item.owner)) envelopes.set(item.owner,new T.Box3());
+     envelopes.get(item.owner).union(partBounds.copy(geo.boundingBox).applyMatrix4(matrix(item)));
+   }
+ }
+ const corners=[];
+ for(const {min,max} of envelopes.values()) for(const a of [min.x,max.x]) for(const b of [min.y,max.y]) for(const c of [min.z,max.z]) corners.push(new T.Vector3(a,b,c));
+ let target=null,overview=true,selected=latest.current.selected,view=latest.current.view;
+ function overviewPose(){
+   const probe=camera.clone(),center=new T.Vector3(),eye=new T.Vector3();
+   const direction=(view==='top'?new T.Vector3(0,45,.1):new T.Vector3(23,31,37)).normalize();
+   const projected=new T.Vector3(),bounds=new T.Box2(),point=new T.Vector2();
+   let distance=48;
+   for(let i=0;i<10;i++){
+     eye.copy(center).addScaledVector(direction,distance);
+     probe.position.copy(eye);probe.lookAt(center);probe.updateMatrixWorld();bounds.makeEmpty();
+     for(const corner of corners){projected.copy(corner).project(probe);bounds.expandByPoint(point.set(projected.x,projected.y))}
+     const extent=bounds.getSize(new T.Vector2()),mid=bounds.getCenter(point);
+     projected.copy(center).project(probe);
+     center.copy(projected.set(mid.x,mid.y,projected.z).unproject(probe));
+     distance*=Math.max(.8,Math.min(1.5,Math.max(extent.x,extent.y)/1.82));
+   }
+   return {center,eye:eye.copy(center).addScaledVector(direction,distance)};
+ }
+ const cancel=()=>{target=null;overview=false};controls.addEventListener('start',cancel);
  const ray=new T.Raycaster();let down;
  host.onpointerdown=e=>{down=[e.clientX,e.clientY]};
  host.onpointerup=e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const r=host.getBoundingClientRect();ray.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);const hit=ray.intersectObjects(scene.children,false).find(h=>h.object.userData.parts?.[h.instanceId]?.owner);if(hit)latest.current.onSelect(hit.object.userData.parts[hit.instanceId].owner)};
- const resize=new ResizeObserver(()=>{renderer.setSize(host.clientWidth,host.clientHeight,false);camera.aspect=host.clientWidth/host.clientHeight;camera.updateProjectionMatrix()});resize.observe(host);
+ const header=host.parentElement.querySelector('.spatial-header'),panel=host.parentElement.querySelector('.control-panel');
+ function fit(){
+   const top=header.getBoundingClientRect().bottom;
+   const height=Math.max(1,Math.round(panel.getBoundingClientRect().top+window.scrollY-top));
+   host.style.top=top+'px';host.style.height=height+'px';
+   renderer.setSize(host.clientWidth,height,false);camera.aspect=host.clientWidth/height;camera.updateProjectionMatrix();
+   if(overview){const pose=overviewPose();camera.position.copy(pose.eye);controls.target.copy(pose.center);target=null;controls.update()}
+ }
+ const resize=new ResizeObserver(fit);resize.observe(header);resize.observe(panel);window.addEventListener('resize',fit);fit();
  const haloCanvas=document.createElement('canvas');haloCanvas.width=haloCanvas.height=64;
  const ctx=haloCanvas.getContext('2d'),fade=ctx.createRadialGradient(32,32,0,32,32,32);
  fade.addColorStop(0,'rgba(255,215,240,.95)');fade.addColorStop(.27,'rgba(255,96,173,.66)');fade.addColorStop(1,'rgba(255,72,150,0)');
@@ -82,12 +114,12 @@ for(const group of batches.values()){const mesh=new T.InstancedMesh(group.geo,gr
  renderer.setAnimationLoop(now=>{const dt=Math.min(.1,(now-last)/1000);last=now;
  const {states,flows,playing,showFlows}=latest.current;
 
- if(selected!==latest.current.selected||view!==latest.current.view){const changedView=view!==latest.current.view;selected=latest.current.selected;view=latest.current.view;const p=changedView?new T.Vector3():anchors[selected];target={center:p,eye:changedView?(view==='top'?new T.Vector3(0,45,.1):home):p.clone().add(new T.Vector3(5,4,6))}}
+ if(selected!==latest.current.selected||view!==latest.current.view){const changedView=view!==latest.current.view;selected=latest.current.selected;view=latest.current.view;overview=changedView;const p=anchors[selected];target=changedView?overviewPose():{center:p,eye:p.clone().add(new T.Vector3(5,4,6))}}
  if(target){const f=matchMedia('(prefers-reduced-motion:reduce)').matches?1:1-Math.exp(-dt*6);camera.position.lerp(target.eye,f);controls.target.lerp(target.center,f)}
  if(playing){elapsed+=dt;for(const m of MACHINES)if(states[m.id]?.status==='running')phase[m.id]=(phase[m.id]||0)+dt;for(const {mesh,i,p} of motors){mesh.setMatrixAt(i,matrix(p,phase[p.owner]||0));mesh.instanceMatrix.needsUpdate=true}}
  let count=0;for(const l of flows.links){if(!l.source||!l.target||(!showFlows&&l.source!==selected&&l.target!==selected)||count>=256)continue;pos.copy(anchors[l.source]).lerp(anchors[l.target],(elapsed*.32+count*.37)%1);particles.setMatrixAt(count,mx.makeTranslation(pos.x,1,pos.z));halos.setMatrixAt(count++,mx.makeRotationFromQuaternion(camera.quaternion).setPosition(pos.x,1,pos.z))}halos.count=count;halos.instanceMatrix.needsUpdate=true;particles.count=count;particles.instanceMatrix.needsUpdate=true;
  controls.update();renderer.render(scene,camera)});
- return ()=>{renderer.setAnimationLoop(null);resize.disconnect();controls.dispose();const assets=new Set();scene.traverse(o=>{if(o.geometry)assets.add(o.geometry);if(o.material){assets.add(o.material);if(o.material.map)assets.add(o.material.map)}});assets.forEach(a=>a.dispose());renderer.dispose();host.replaceChildren()};
+ return ()=>{renderer.setAnimationLoop(null);resize.disconnect();window.removeEventListener('resize',fit);controls.dispose();const assets=new Set();scene.traverse(o=>{if(o.geometry)assets.add(o.geometry);if(o.material){assets.add(o.material);if(o.material.map)assets.add(o.material.map)}});assets.forEach(a=>a.dispose());renderer.dispose();host.replaceChildren()};
  },[]);
  return <div ref={node} className="plant-world" aria-label="Интерактивная модель цеха"/>;
 }

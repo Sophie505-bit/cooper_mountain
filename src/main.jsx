@@ -1,3 +1,4 @@
+import ProjectChat from './ProjectChat.jsx';
 import Workspace from './Workspace.jsx';
 import {workspaceIndex,scenarioStorage,createScenario,saveIndex,scenarioName} from './scenarioStore.js';
 import {Placement,ScenarioReport} from './ScenarioReport';
@@ -123,6 +124,7 @@ function App({index,store,manage}){
  },[modal]);
  const nav=[['factory',Box,'Участок'],['orders',Package,'Заказы'],['compare',GitBranch,'Варианты'],['passport',FileCheck2,'Паспорт и решения']];
  return <div className="spatial-app">
+  <ProjectChat navigate={page=>{setTab(page);setModal(null);requestAnimationFrame(()=>document.querySelector('.control-panel')?.scrollIntoView({block:'start'}))}}/>
   <Factory flows={flows} states={states} selected={selected} onSelect={setSelected} view={view} playing={playing} showFlows={showFlows}/>
   <header className="spatial-header"><nav aria-label="Разделы">{nav.map(([id,I,label])=><button key={id} aria-current={tab===id?'page':undefined} onClick={()=>{setTab(id);setModal(null);window.scrollTo({top:0,behavior:'instant'})}}><I size={17}/>{label}</button>)}</nav><button className="space-button" onClick={()=>setModal('workspace')} aria-label="Рабочее пространство"><Layers3 size={16} aria-hidden="true"/></button></header>
   <main className="control-panel">{tab==="factory"&&!modal&&(<section className="cockpit" aria-label="Управление моделью">
@@ -194,5 +196,6 @@ function Platform(){
  return <App key={index.active} index={index} store={store} manage={manage}/>;
 }
 createRoot(document.getElementById('root')).render(<Platform/>);
+
 
 
