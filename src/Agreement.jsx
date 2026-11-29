@@ -9,7 +9,7 @@ const stages = [
   ['Планер', 'Согласовать план']
 ];
 
-export function Agreement({config,policy,locked,role,setRole,result,stage,onDecision}){
+export function Agreement({config,policy,locked,role,setRole,result,stage,onDecision,openStaff}){
   const [reason,setReason]=useState('');
   const [returning,setReturning]=useState(false);
   const next=stages[stage];
@@ -27,10 +27,11 @@ export function Agreement({config,policy,locked,role,setRole,result,stage,onDeci
     onDecision({fingerprint:JSON.stringify([config,policy.id,locked]),action:'returned',stage:1,role,at:new Date().toISOString(),note:reason.trim()});
     setReason('');setReturning(false);
   }
-  return <div className="approval-bar"><Button className="role-switch" aria-label="Сменить роль" onClick={()=>setRole(role==="Планер"?"Начальник участка":"Планер")}>{role}</Button><span>{blocked || (stage===3?'План согласован':next[0]+' · '+(locked?'заявка зафиксирована':'черновик заявки'))}</span>
+  return <div className="approval-bar"><div className="cm-roles" aria-label="Выбор роли">{['Планер','Начальник участка'].map(r=><button type="button" key={r} aria-pressed={role===r} onClick={()=>setRole(r)}>{r}</button>)}</div><span>{blocked || (stage===3?'План согласован':next[0]+' · '+(locked?'заявка зафиксирована':'черновик заявки'))}</span>
+    {stage===1&&!locked&&role==='Начальник участка'&&<Button onClick={openStaff}>Открыть заявку</Button>}
     {(needsReason||returning) && stage===2 && <label>{returning?'Что нужно изменить':('Отклонение: '+shortage.toLocaleString('ru-RU')+' лезвий')} <input aria-label="Основание согласования просрочки" placeholder="Основание решения" value={reason} onChange={e=>setReason(e.target.value)}/></label>}
     {stage===2&&role==='Планер'&&<Button onClick={()=>setReturning(!returning)}>{returning?'Отмена':'На доработку'}</Button>}
-    {returning&&stage===2?<Button disabled={!reason.trim()} onClick={returnPlan}>Вернуть с замечанием</Button>:next&&<Button disabled={Boolean(blocked)||(needsReason&&!reason.trim())} onClick={advance}>{next[1]}</Button>}</div>;
+    {returning&&stage===2?<Button disabled={!reason.trim()} onClick={returnPlan}>Вернуть с замечанием</Button>:next&&<Button disabled={Boolean(blocked)||(needsReason&&!reason.trim())} onClick={advance}>{stage===0?'Передать '+config.orders.length+' заказов':next[1]}</Button>}</div>;
 }
 
 export function Pilot() {

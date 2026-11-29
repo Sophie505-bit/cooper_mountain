@@ -1,0 +1,15 @@
+.cm-app:not(.view-factory), .cm-app.in-subview {padding-top:88px}
+.cm-app:not(.view-factory) .plant-world,.cm-app.in-subview .plant-world {visibility:hidden}
+.cm-desk {display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:#123a36;color:#f1fff5;border:1px solid #639081;border-radius:18px;padding:15px 20px;margin:0 0 16px}
+.cm-brand,.cm-roles,.cm-app .cm-desk .approval-bar {display:flex;align-items:center;gap:10px}
+.cm-brand strong,.cm-brand small {display:block}.cm-brand strong{font:650 23px/1.1 system-ui;letter-spacing:-.8px}.cm-brand small{color:#cbe2d6;font-size:12px;margin-top:5px}
+.cm-crystal {width:47px;height:47px;flex:none}.chat-launcher .cm-crystal{width:34px;height:34px}
+.cm-app .cm-desk .approval-bar {position:static;flex-wrap:wrap;background:transparent;border:0;box-shadow:none;padding:0;margin:0;color:#f0fff5;gap:10px}
+.cm-desk .cm-roles {gap:3px;border:1px solid #71968c;border-radius:12px;padding:3px}
+.cm-app .cm-roles button {border:0;border-radius:8px;padding:8px;background:transparent;color:white}
+.cm-app .cm-roles [aria-pressed=true] {background:#c6ead5;color:#173b32}
+.cm-app .cm-desk .approval-bar>button {background:#f6c3a3;color:#33251d;border:0;padding:9px 13px}
+.cm-app .cm-desk button:disabled {opacity:.55}.cm-placement{border:0;margin:0;padding:0;min-width:0}
+.night-study,.incident-summary {padding:16px;margin:16px 0;background:#173e3b;border:1px solid #77988b;border-radius:14px;color:#effdf5}
+.night-study h3,.incident-summary h3 {margin:0 0 6px}.night-study p,.incident-summary p{margin:4px 0 12px}.night-study table{width:100%;text-align:left}.night-study th,.night-study td{padding:8px}
+@media(max-width:760px){.cm-app:not(.view-factory),.cm-app.in-subview{padding-top:70px}.cm-desk{padding:12px;gap:10px}.cm-app .spatial-header{max-width:98vw}.cm-app .spatial-header nav{min-width:0}}

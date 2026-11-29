@@ -1,3 +1,4 @@
+import {Crystal} from './CopperMountain';
 import React,{useEffect,useRef,useState} from 'react';
 import {BookOpen,MessageCircle,Send,X} from 'lucide-react';
 import './project-chat.css';
@@ -34,6 +35,6 @@ export default function ProjectChat({navigate}){
       </div>
       <form onSubmit={e=>{e.preventDefault();ask(draft)}}><input ref={input} aria-label="Вопрос по проекту" placeholder="Вопрос по проекту…" maxLength={450} value={draft} onChange={e=>setDraft(e.target.value)}/><button aria-label="Отправить вопрос" disabled={busy||!draft.trim()}><Send size={17}/></button></form>
     </section>}
-    <button ref={trigger} className="chat-launcher" type="button" aria-expanded={open} aria-label="Помощник участка" onClick={()=>open?close():setOpen(true)}><MessageCircle size={20}/></button>
+    <button ref={trigger} className="chat-launcher" type="button" aria-expanded={open} aria-label="Помощник участка" onClick={()=>open?close():setOpen(true)}><Crystal/></button>
   </aside>
 }
