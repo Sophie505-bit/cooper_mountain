@@ -23,7 +23,7 @@ async function binary(install){
  if(!install)throw Error('Ollama не установлен. Запустите pnpm ollama:setup.');
  if(process.platform!=='win32')throw Error('Установите Ollama с https://ollama.com/download и повторите pnpm ollama:setup.');
  await fsp.mkdir(local,{recursive:true});
- const response=await fetch('https://api.github.com/repos/ollama/ollama/releases/latest',{headers:{'User-Agent':'epoch-local-setup'}});if(!response.ok)throw Error('Не удалось получить официальный релиз Ollama');const release=await response.json();
+ const response=await fetch('https://api.github.com/repos/ollama/ollama/releases/latest',{headers:{'User-Agent':'copper-mountain-local-setup'}});if(!response.ok)throw Error('Не удалось получить официальный релиз Ollama');const release=await response.json();
  const asset=release.assets.find(a=>a.name==='ollama-windows-amd64.zip'),checksums=release.assets.find(a=>a.name==='sha256sum.txt');if(!asset||!checksums)throw Error('В релизе отсутствует Windows CLI');
  const archive=path.join(local,'ollama.zip');console.log(`Downloading official Ollama ${release.tag_name}, ${Math.round(asset.size/1e6)} MB`);await download(asset.browser_download_url,archive);
  const sums=await (await fetch(checksums.browser_download_url)).text(),line=sums.split('\n').find(x=>x.trim().endsWith(asset.name)),hash=crypto.createHash('sha256');for await(const chunk of fs.createReadStream(archive))hash.update(chunk);if(!line?.startsWith(hash.digest('hex')))throw Error('Контрольная сумма Ollama не совпала');

@@ -45,3 +45,5 @@ h2,h3{font-weight:500}
 .button:hover:not(:disabled){filter:none;border-color:#b8c9c5;background:#f7faf8}
 .button.primary:hover:not(:disabled){background:#125c4b;border-color:#125c4b}
 @media(max-width:680px){.eyebrow{font-size:11px}.scene-label{font-size:10px}.stat{padding:16px}.detail-grid>div{font-size:10px}.detail-grid strong{font-size:11px}.event-button{font-size:10px}}
+
+.brand-name{font-size:.79em;line-height:1.1;letter-spacing:-.025em}

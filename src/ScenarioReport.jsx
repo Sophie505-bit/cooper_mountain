@@ -43,7 +43,7 @@ export function ScenarioReport({config,result,store}){
  function download(){
    const file=exportScenario(config,result,history);
    const url=URL.createObjectURL(new Blob([JSON.stringify(file,null,2)],{type:'application/json'}));
-   const a=document.createElement('a');a.href=url;a.download='epoch-passport.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+   const a=document.createElement('a');a.href=url;a.download='copper-mountain-passport.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  }
  return <section className="logic-content"><h2>Паспорт и решения</h2><Button className="button" onClick={download}>Скачать паспорт JSON</Button>
  <h3>Пиковая нагрузка смен</h3><p>{config.reserveNote||"Обоснование резерва не внесено"}</p><Grid labels={['Смена','Интервал пика','Операторы','Валидация','Доступно','Резерв на пике']} rows={data.shifts.map(s=>[s.number,intervalLabel(s.peakInterval.start,s.peakInterval.end),s.peakInterval.operators,s.peakInterval.validation,s.available,s.available-s.peak])}/>

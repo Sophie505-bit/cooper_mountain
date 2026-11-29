@@ -27,7 +27,7 @@ export function Agreement({config,policy,locked,role,setRole,result,stage,onDeci
     onDecision({fingerprint:JSON.stringify([config,policy.id,locked]),action:'returned',stage:1,role,at:new Date().toISOString(),note:reason.trim()});
     setReason('');setReturning(false);
   }
-  return <div className="approval-bar"><Button className="role-switch" aria-label="Сменить роль" onClick={()=>setRole(role==="Планер"?"Начальник участка":"Планер")}>{role}</Button><span>{blocked || (stage===3?'План согласован':next[0]+' · '+(locked?'заявка зафиксирована':'черновик заявки'))}</span>
+  return <div className="approval-bar"><Button className="role-switch" aria-label="Сменить роль" onClick={()=>setRole(role==="Планер"?"Начальник участка":"Планер")}>{role}</Button><span>{blocked || (stage===3?'План согласован':next[0]+' · '+(locked?'заявка зафиксирована':'заявка открыта'))}</span>
     {(needsReason||returning) && stage===2 && <label>{returning?'Что нужно изменить':('Отклонение: '+shortage.toLocaleString('ru-RU')+' лезвий')} <input aria-label="Основание согласования просрочки" placeholder="Основание решения" value={reason} onChange={e=>setReason(e.target.value)}/></label>}
     {stage===2&&role==='Планер'&&<Button onClick={()=>setReturning(!returning)}>{returning?'Отмена':'На доработку'}</Button>}
     {returning&&stage===2?<Button disabled={!reason.trim()} onClick={returnPlan}>Вернуть с замечанием</Button>:next&&<Button disabled={Boolean(blocked)||(needsReason&&!reason.trim())} onClick={advance}>{next[1]}</Button>}</div>;
@@ -35,7 +35,7 @@ export function Agreement({config,policy,locked,role,setRole,result,stage,onDeci
 
 export function Pilot() {
   return <section><h3>Проверка на пилоте</h3>
-    <p>Планер и начальник участка сначала фиксируют исходные значения по сменным отчётам. Затем составляют план вручную и в прототипе для одинаковых заказов, остатков и двух последовательных сбоев.</p>
+    <p>Планер и начальник участка сначала фиксируют исходные значения по сменным отчётам. Затем составляют план вручную и в планировщике для одинаковых заказов, остатков и двух последовательных сбоев.</p>
     <Table><TableHeader><TableRow><TableHead>Показатель</TableHead><TableHead>Расчёт и источник</TableHead><TableHead>Цель</TableHead></TableRow></TableHeader><TableBody>
     {[
       ['Выпуск к сроку','Выпущено после PACK к сроку / заказано, по заказам','Выше'],
