@@ -1,0 +1,220 @@
+@font-face{font-family:"Manrope";font-style:normal;font-weight:300 800;font-display:swap;src:url("./fonts/manrope-latin-wght-normal.woff2?inline") format("woff2");unicode-range:U+0000-024F,U+1E00-1EFF,U+2000-206F,U+2074,U+20AC,U+2122,U+2190-21FF,U+2212,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:300 800;font-display:swap;src:url("./fonts/manrope-cyrillic-wght-normal.woff2?inline") format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+/* System typography and shared materials, including controls portalled to body. */
+:root {
+  --ui-font: "Manrope", sans-serif;
+  --ui-text: #f6faff;
+  --ui-secondary: #d3e2ed;
+  --ui-panel: #395567;
+  --ui-field: #385e76;
+  --ui-hover: #415e71;
+  --ui-line: #a3baca66;
+  --ui-accent: #ff198c;
+  --ui-focus: #b9e6ff;
+  color-scheme: dark;
+}
+html,body,.spatial-app,.spatial-app :where(*),[data-radix-popper-content-wrapper] *,dialog *,svg text {
+  font-family: var(--ui-font);
+  font-variant-numeric: tabular-nums;
+}
+.spatial-header nav button,.control-panel :is(button,input,select,textarea,kbd),.command-menu {
+  font-family:var(--ui-font);
+  letter-spacing:normal;
+}
+.spatial-app :is(h1,h2,h3,strong,b){font-weight:600}
+.spatial-app .eyebrow {text-transform:none;letter-spacing:normal;font-size:12px}
+body {background:#090e13}
+.spatial-header {background:linear-gradient(115deg,#80a8bfdb,#416c86e0);border-color:#deefffbc}
+main.control-panel {background:linear-gradient(120deg,#94c0dce6,#89adc6dc 55%,#739cb8e6);border-color:#e0f5ffdb;box-shadow:inset 0 1px 0 #ffffff91,inset 0 0 20px #daf2ff42,0 12px 40px #07121b38}
+.spatial-header nav {gap:4px}
+.spatial-header nav button {font-weight:500}
+.cockpit{gap:12px}
+.cockpit .frost,.control-panel :is(.stat,.white-panel,.variant-card,.inventory-details,.logic-content,.detail-panel,.event-strip,.approval-bar,.modal,.production-report [data-slot=card]){
+  border:1px solid #c5d9e22e;
+  border-radius:16px;
+  background:rgba(53,94,121,.68);
+  box-shadow:none;
+  color:var(--ui-text);
+}
+.cockpit .frost{padding:16px 20px;border-radius:24px;border-color:#ebf9ff99;background:linear-gradient(120deg,#aac9db55,#c2dfef40)}
+.cockpit .deck-machine{background:linear-gradient(120deg,#eef7ff,#a5e5f7 65%,#54c6e4);color:#17384b}
+.cockpit .deck-machine small{color:#294c61}
+.cockpit .deck-time{grid-column:1/3;grid-row:3}
+.cockpit .deck-dial{grid-row:1/4}
+.cockpit .dial-face{width:min(188px,100%)}
+.cockpit .deck-machine [data-slot=select-trigger]{justify-self:end;width:min(100%,180px);background:#effaff;color:#17384b}
+body :is(*, *::before, *::after){font-family:var(--ui-font)!important}
+@media(max-width:760px){.cockpit .deck-time{grid-column:1/-1;grid-row:4}.cockpit .deck-dial{grid-column:2;grid-row:2/4}.cockpit .frost{padding:12px 16px}.cockpit .dial-face{width:128px}}
+@media(max-width:450px){.spatial-header nav button{padding-inline:6px}.control-panel .panel-tools{row-gap:8px}.cockpit .deck-machine{grid-template-columns:minmax(0,1fr) minmax(100px,1fr)}}
+
+.deck-view svg,.deck-flow svg {background:transparent}
+.dial-on{filter:none;stroke:var(--ui-accent)}
+.dial-face button{background:var(--ui-field);border-color:var(--ui-line);box-shadow:none}
+.control-panel .content :is(.stat small,.stat-top,.variant-card dt,.white-panel p,.page-heading p),.cockpit small{color:var(--ui-secondary)}
+.control-panel :is(.button,.icon-btn,.event-button,.text-btn,.command-trigger,.approval-bar button,.period-options button,.search,.panel-tools button),.command-menu input,.command-menu button,body [data-slot=select-trigger],.control-panel .deck-machine [data-slot=select-trigger],.control-panel :is(input:not([type=range]):not([type=file]),textarea,select){
+  color:var(--ui-text);background:var(--ui-field);border:1px solid var(--ui-line);
+  border-radius:8px;min-height:32px;box-shadow:none;font-size:14px;
+}
+.control-panel .button.primary,.control-panel .period-options button[aria-pressed=true]{background:#dbebf5;color:#163246;border-color:transparent}
+.spatial-app :is(button,input,select,textarea,summary):focus-visible,[data-slot=select-item]:focus-visible {outline:2px solid var(--ui-focus);outline-offset:2px}
+body [data-slot=select-content],.command-menu>div{background:#2c4353;color:var(--ui-text);border:1px solid var(--ui-line);border-radius:12px;box-shadow:0 8px 24px #08172040}
+body [data-slot=select-item]{font:400 14px/20px var(--ui-font);min-height:32px;padding-block:6px;color:var(--ui-text);border-radius:6px}
+body [data-slot=select-item][data-highlighted],.command-menu button:hover {background:var(--ui-hover);color:white}
+body [data-slot=select-item][data-state=checked]{background:#49667a;color:white}
+body [data-slot=select-item][data-state=checked] svg{color:var(--ui-accent)}
+.control-panel [data-slot=slider-track]{background:#1c3446;height:4px;border-radius:4px}
+.control-panel [data-slot=slider-range]{background:var(--ui-accent)}
+.control-panel [data-slot=slider-thumb]{width:14px;height:14px;background:#f6faff;border:1px solid #7993a5;box-shadow:none}
+.control-panel input::placeholder,.command-menu input::placeholder{color:#c3d3df;opacity:1}
+.control-panel .table-scroll :is(td,th){border-color:#c5d9e226}
+.control-panel .table-scroll thead{background:#294354}
+.spatial-app .lucide{stroke-width:1.65}
+.spatial-app button,.command-menu button{transition:background-color .15s,border-color .15s,color .15s}
+.spatial-app :is(button,[data-slot=slider-thumb]):disabled{opacity:.48}
+@media(prefers-reduced-motion:reduce){.spatial-app *,[data-slot=select-content]{animation:none!important;transition:none!important}}
+
+/* Keep the transport's hit target stationary throughout the press. */
+.control-panel .dial-face button,
+.control-panel .dial-face button:active:not(:disabled) {
+  z-index:2; width:44px; height:44px; padding:0;
+  transform:translate(-50%,-50%); touch-action:manipulation;
+}
+.dial-face button svg {pointer-events:none}
+.production-report {margin-block:24px;min-width:0}
+.control-panel .production-card {display:grid;gap:16px;padding:20px 24px;min-width:0}
+.control-panel .production-heading {
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:16px 24px;padding:0;min-width:0
+}
+.production-heading>[data-slot],.production-heading>div:first-child {min-width:0}
+.production-heading [data-slot=card-title]{font-size:18px;font-weight:600;line-height:1.35}
+.production-heading [data-slot=card-description]{margin-top:4px;font-size:14px;color:#dcecf7}
+.production-report .period-options {display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.control-panel .period-options button {min-height:36px;padding:6px 12px;line-height:20px;font-weight:500;white-space:nowrap}
+.production-report .production-body {padding:0;min-width:0}
+.production-report .production-plot {width:100%;height:clamp(200px,24vw,300px);aspect-ratio:auto}
+.production-report .production-legend {display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:0;margin:0}
+.production-legend>span {display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:20px;white-space:nowrap}
+.production-legend i {display:block;width:10px;height:10px;border-radius:3px;flex:none}
+.production-report .recharts-cartesian-axis-tick text{fill:#deebf4}
+@media(max-width:640px){.control-panel .production-card{padding:16px;gap:16px}.production-report .production-legend{column-gap:16px}}
+
+/* Glass shell, light instrument tiles and darker reading surfaces share the same edge. */
+:root {--ui-accent:#ff1689;--ui-field:#345870;--ui-focus:#ffd6ec;--ui-secondary:#edf6ff;--ui-line:#d4ebfa80}
+.spatial-app {font-weight:450;line-height:1.45}
+.spatial-header nav button{font-size:15px;font-weight:600;letter-spacing:-.015em}
+main.control-panel{border-radius:36px;border:1px solid #edf9ffcf;background:linear-gradient(120deg,#98c3dedf,#a7c5d9e0 50%,#7ba9c5e8);box-shadow:inset 0 1px 1px #fff9,inset 0 0 18px #cef1ff55,0 14px 48px #02192742}
+.control-panel .cockpit .frost{border-radius:28px;border:1px solid #e8f7ffbd;box-shadow:inset 0 1px 0 #ffffff55}
+.cockpit .deck-dial{background:radial-gradient(ellipse at 28% 32%,#d3e5efc7,transparent 65%),linear-gradient(135deg,#a5c6dbdc,#84aac3ea);color:#16374d}
+.cockpit .deck-dial small,.cockpit .deck-dial .dial-face b,.cockpit .deck-time small,.cockpit .deck-time b,.cockpit .deck-view,.cockpit .deck-flow{color:#17384d}
+.cockpit .deck-dial strong{font-weight:600;letter-spacing:-.025em}
+.dial-on{stroke:var(--ui-accent);filter:drop-shadow(0 0 5px #ff1689aa)}
+.control-panel .dial-face button{background:#395c74;color:white;border:2px solid #ffc5e3;box-shadow:0 0 0 2px #68cfe766,0 0 12px #ff278d44}
+.cockpit .deck-flow[aria-pressed=true] svg{background:var(--ui-accent);color:white}
+.control-panel .deck-machine .deck-label,.control-panel .deck-machine small{color:#13364b}
+.control-panel .deck-machine [data-slot=select-trigger]{background:#f5fbff;color:#15364b;border-radius:24px}
+.control-panel .cockpit [data-slot=slider-track]{height:8px;border-radius:99px;background:#50768f}
+.control-panel [data-slot=slider-range]{background:linear-gradient(90deg,#d30a72,var(--ui-accent));border-radius:inherit}
+.control-panel [data-slot=slider-thumb]{width:18px;height:18px;border:2px solid var(--ui-accent);background:white;box-shadow:0 0 7px #ff238c77}
+.control-panel :is(.stat,.detail-panel,.event-strip,.variant-card,.logic-content,.white-panel,.approval-bar,.production-report [data-slot=card],.panel-subview .modal){border-radius:24px;background:linear-gradient(130deg,#476c85f5,#365b73f5);border:1px solid #e3f4ff88;box-shadow:inset 0 1px 0 #ffffff40;color:white}
+.control-panel .page-heading :is(h1,p,.eyebrow),.control-panel .panel-tools>span,.control-panel .scenario-label,.control-panel .flow-readout summary,.control-panel footer{color:#102e42}
+.control-panel :is(.event-strip strong,.event-strip small,.status-pill,.stat-top,.detail-grid strong,.detail-explanation,.variant-card dd,.order-inputs label,.staff-inputs label,.staff-inputs small,.range-label,.panel-heading p,.logic-content p,.variant-card p,.workspace-center p,.workspace-center small){color:#f3faff}
+.control-panel .green,.control-panel .orange{color:#fff!important}
+.control-panel .content .stat small,.control-panel .variant-card dt,.control-panel .production-legend,.control-panel .recharts-cartesian-axis-tick text{color:#e5f2fc;fill:#e5f2fc}
+.control-panel .badge,.control-panel .badge.good,.control-panel .badge.warn,.control-panel .recommended .variant-top>span{background:#edf7ff;color:#183b51}
+.control-panel .variant-card.recommended,.control-panel .event-button.applied{border-color:#ffa5d0}
+.control-panel .period-options button[aria-pressed=true],.control-panel .button.primary{background:#fff5fb;color:#66213f;border:1px solid #ff9dc9;box-shadow:inset 0 -2px var(--ui-accent)}
+.control-panel .event-strip small,.control-panel .status-pill,.control-panel .stat small,.control-panel .variant-card p,.panel-subview label{font-size:13px;line-height:1.5}
+.control-panel .timeline-head,.control-panel .timeline-row button,.control-panel .workspace-center .shift-load button,.control-panel .workspace-center .scenario-list article{background:#375970;color:white}
+.control-panel .scenario-list article.current,.control-panel .timeline-row.selected button{border-color:var(--ui-accent);box-shadow:inset 3px 0 var(--ui-accent)}
+.control-panel progress{accent-color:var(--ui-accent)}
+.control-panel .time-cursor,.control-panel .pulse-dot{background:var(--ui-accent)}
+.control-panel input[type=range]{accent-color:var(--ui-accent)}
+[data-slot=select-content]{backdrop-filter:blur(24px)}
+body [data-slot=select-item][data-state=checked]{color:white;box-shadow:inset 2px 0 var(--ui-accent)}
+@media(max-width:760px){.spatial-header nav button{font-size:12px}.control-panel .cockpit .frost,.control-panel .production-report [data-slot=card]{border-radius:20px}}
+
+/* Shared geometry and glass materials for the spatial window. */
+:root {
+  --window-radius: 36px;
+  --tile-radius: 26px;
+  --control-radius: 14px;
+  --glass-blur: 12px;
+  --button-ink: #142f42;
+  --button-paper: #f7fbff;
+}
+.spatial-app {padding-top:clamp(340px,59svh,740px)}
+.plant-world {height:clamp(470px,87svh,1000px)}
+main.control-panel {
+  border-radius:var(--window-radius);
+  background:linear-gradient(120deg,rgba(159,207,236,.55),rgba(169,207,232,.49) 50%,rgba(122,168,199,.62));
+  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.25);
+  backdrop-filter:blur(var(--glass-blur)) saturate(1.25);
+}
+.spatial-header {background:linear-gradient(115deg,#81aac3a6,#446f87b0);backdrop-filter:blur(16px) saturate(1.25)}
+.control-panel .cockpit .frost,.control-panel :is(.stat,.detail-panel,.event-strip,.variant-card,.logic-content,.white-panel,.approval-bar,.inventory-details,.production-report [data-slot=card],.panel-subview .modal) {border-radius:var(--tile-radius)}
+.control-panel :is(.stat,.detail-panel,.event-strip,.variant-card,.logic-content,.white-panel,.approval-bar,.inventory-details,.production-report [data-slot=card],.panel-subview .modal){background:linear-gradient(125deg,#335973a6,#25465ebd)}
+.cockpit .deck-dial{background:linear-gradient(135deg,#e0f3ff86,#a7cce09c)}
+.cockpit :is(.deck-view,.deck-flow,.deck-time){background:linear-gradient(125deg,#d3edfc9c,#beddeea3)}
+.control-panel .cockpit .deck-machine{background:linear-gradient(120deg,#f5faffd9,#a8eaffc7 63%,#4bc1e3c9)}
+.control-panel :is(.button,.event-button,.text-btn,.command-trigger,.icon-btn,.period-options button,.approval-bar button,.panel-tools button,.search,[data-slot=select-trigger],input:not([type=range]):not([type=file]),textarea,select),
+body [data-slot=select-content] {border-radius:var(--control-radius)}
+.control-panel .page-heading :is(h1,p,.eyebrow),.control-panel .panel-tools>span,.control-panel .scenario-label,.control-panel .flow-readout summary,.control-panel footer{color:#fff;text-shadow:0 1px 3px #183446aa}
+.spatial-header nav button,.control-panel :is(.button,.event-button,.period-options button,[data-slot=select-trigger]){font-weight:550;letter-spacing:0}
+.spatial-header nav button{font-size:clamp(14px,1.03vw,17px)}
+.control-panel .deck-dial strong{font-size:clamp(20px,1.8vw,28px);line-height:1.25;font-weight:600}
+.control-panel .deck-label,.control-panel .deck-view b,.control-panel .deck-flow b{font-size:clamp(15px,1.05vw,18px);line-height:1.35;font-weight:550}
+.control-panel .deck-machine small,.cockpit small{font-size:13px;letter-spacing:0}
+.spatial-header nav button[aria-current=page],.spatial-header nav button[aria-current=page]:hover,
+.control-panel button:is(.button.primary,[aria-pressed=true],.selected,.applied),
+.control-panel button:is(.button.primary,[aria-pressed=true],.selected,.applied):hover:not(:disabled),
+body [data-slot=select-item][data-state=checked],body [data-slot=select-item][data-state=checked][data-highlighted] {
+  background:var(--button-paper);color:var(--button-ink);border-color:#ffc0df;
+}
+.control-panel button:is(.button.primary,[aria-pressed=true],.selected,.applied) :where(span,b,small,strong){color:inherit}
+.control-panel :is(.button,.event-button,.text-btn,.period-options button,.command-trigger,[data-slot=select-trigger]):not(.primary):not([aria-pressed=true]):not(.applied):hover:not(:disabled),
+.spatial-header nav button:not([aria-current]):hover,.command-menu button:hover,
+body [data-slot=select-item][data-highlighted]:not([data-state=checked]){background:#325770;color:#fff;border-color:#c0e5fa;filter:none}
+.spatial-app button:focus-visible,body [data-slot=select-trigger]:focus-visible{outline:2px solid #ff99cc;outline-offset:3px}
+::selection{background:#ffd1e7;color:#182b39}
+@media(max-width:760px){
+ :root{--window-radius:24px;--tile-radius:20px;--control-radius:12px}
+ .spatial-app{padding-top:clamp(252px,49svh,450px)}
+ .plant-world{height:clamp(350px,72svh,640px)}
+ .spatial-header nav button{font-size:12px}
+}
+
+/* Switch foreground and fill together so contrast also holds mid-click. */
+.spatial-header nav button,.control-panel button,.command-menu button,[data-slot=select-item] {
+  transition-property:border-color,box-shadow,transform;
+}
+
+/* Schedule view and its entry point use the same glass and ink as the cockpit. */
+.control-panel .segmented {
+  gap:4px;padding:4px;border-radius:18px;background:#28495f;
+}
+.control-panel .segmented :is(.selected,button) {
+  min-height:36px;border-radius:14px;font-size:14px;line-height:20px;
+}
+.control-panel .segmented button {background:#365c74;color:#fff;padding-inline:14px}
+.control-panel .segmented button:is(:hover,:focus-visible) {background:#f2f8fc;color:#17364b}
+.control-panel .station-data + .event-strip {margin-top:16px}
+.control-panel .event-strip button:disabled {opacity:1;color:#c7d8e3;background:#385366;border-color:#7893a4}
+.control-panel .timeline-section {
+  background:#304f64;color:#f6fbff;border:1px solid #c4deed73;border-radius:var(--tile-radius);
+}
+.control-panel .timeline-section .panel-heading {gap:12px 24px;padding:20px 52px 20px 20px;flex-wrap:wrap}
+.control-panel .timeline-section .panel-heading :is(h2,p){color:#f4faff}
+.control-panel .timeline-section .panel-heading h2>span {background:#deedf5;color:#19374b;font-size:12px}
+.control-panel .timeline-section .search {padding:0 10px;gap:8px;background:#254459;border-color:#a5c3d5;color:white}
+.control-panel .timeline-section .search input {background:transparent;border:0;padding-inline:0;color:#fff;min-width:0}
+.control-panel .timeline-section .timeline-head {background:#244357;color:white;border-color:#698698}
+.control-panel .timeline-row {border-color:#668194}
+.control-panel .timeline-row.selected {background:#44677d}
+.control-panel .timeline-row>button {border-radius:0;border-right:1px solid #698698}
+.control-panel .timeline-row.selected>button {background:#f7faff;color:#19394c}
+.control-panel .timeline-section .bar {color:#17384b}
+.control-panel .timeline-section .bar.running {color:#183e33}
+.control-panel .timeline-section .bar.running.product-1 {color:#1c3b5a}
+.control-panel .timeline-section .bar.running.product-2 {color:#422956}
+@media(max-width:600px){.control-panel .timeline-section .panel-heading{padding:16px 40px 16px 16px}.timeline-section .search{max-width:100%}}
