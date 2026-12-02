@@ -7,3 +7,13 @@ dist/
 .env.*
 !.env.example
 .local/
+
+.reanimate/
+
+# Local models, training experiments and Python caches
+.local-ai/
+research/plan-ml/
+__pycache__/
+*.py[cod]
+*.log
+

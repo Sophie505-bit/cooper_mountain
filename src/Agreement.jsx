@@ -1,7 +1,7 @@
 import {decisionBlock} from './decisions';
 import {Button} from "./components/ui/button";
 import {Table,TableBody,TableCell,TableHead,TableHeader,TableRow} from "./components/ui/table";
-import React, {useState} from 'react';
+import React, {useState,useEffect} from 'react';
 
 const stages = [
   ['Планер', 'Передать заказы'],
@@ -12,6 +12,7 @@ const stages = [
 export function Agreement({config,policy,locked,role,setRole,result,stage,onDecision}){
   const [reason,setReason]=useState('');
   const [returning,setReturning]=useState(false);
+  useEffect(()=>{setReason('');setReturning(false);},[role,stage]);
   const next=stages[stage];
   const shortage=Math.round(result.missed);
   const needsReason=stage===2 && shortage>0;
@@ -28,9 +29,9 @@ export function Agreement({config,policy,locked,role,setRole,result,stage,onDeci
     setReason('');setReturning(false);
   }
   return <div className="approval-bar"><Button className="role-switch" aria-label="Сменить роль" onClick={()=>setRole(role==="Планер"?"Начальник участка":"Планер")}>{role}</Button><span>{blocked || (stage===3?'План согласован':next[0]+' · '+(locked?'заявка зафиксирована':'заявка открыта'))}</span>
-    {(needsReason||returning) && stage===2 && <label>{returning?'Что нужно изменить':('Отклонение: '+shortage.toLocaleString('ru-RU')+' лезвий')} <input aria-label="Основание согласования просрочки" placeholder="Основание решения" value={reason} onChange={e=>setReason(e.target.value)}/></label>}
+    {(needsReason||returning) && stage===2 && role==='Планер' && <label>{returning?'Что нужно изменить':('Отклонение: '+shortage.toLocaleString('ru-RU')+' лезвий')} <input aria-label="Основание согласования просрочки" placeholder="Основание решения" value={reason} onChange={e=>setReason(e.target.value)}/></label>}
     {stage===2&&role==='Планер'&&<Button onClick={()=>setReturning(!returning)}>{returning?'Отмена':'На доработку'}</Button>}
-    {returning&&stage===2?<Button disabled={!reason.trim()} onClick={returnPlan}>Вернуть с замечанием</Button>:next&&<Button disabled={Boolean(blocked)||(needsReason&&!reason.trim())} onClick={advance}>{next[1]}</Button>}</div>;
+    {returning&&stage===2?<Button disabled={!reason.trim()} onClick={returnPlan}>Вернуть с замечанием</Button>:next&&next[0]===role&&<Button disabled={Boolean(blocked)||(needsReason&&!reason.trim())} onClick={advance}>{next[1]}</Button>}</div>;
 }
 
 export function Pilot() {

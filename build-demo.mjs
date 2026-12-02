@@ -17,4 +17,4 @@ const script=await bundle('src/main.jsx',{
 });
 const files=await fs.readdir('dist/assets');
 const css=(await fs.readFile('dist/assets/'+files.find(x=>x.endsWith('.css')),'utf8')).replace(/@import\s*url\([^)]*\);?/g,'');
-await fs.writeFile('docs/index.html','<!doctype html><html lang="ru" class="dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>copper mountain — план участка</title><style>'+css+'</style><div id="root"></div><script>'+script.replace(/<\/script/gi,'<\\/script')+'</script></html>');
+await fs.writeFile('docs/index.html','<!doctype html><html lang="ru" class="dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>copper mountain — план участка</title><style>'+css+'</style><div id="root"></div><script>'+script.replace(/<\/script/gi,'<\\/script')+'</script></html>');

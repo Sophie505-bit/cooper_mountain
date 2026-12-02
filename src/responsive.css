@@ -1,0 +1,120 @@
+/* Content determines breakpoints; tables keep their own horizontal scroll. */
+.app main,.app .content,.app .page-heading>div,.app .top-actions,.app .breadcrumb,
+.app .role-tasks>button>div,.app .toolbar-right,.app .stat{min-width:0}
+.app .content{padding-bottom:calc(var(--approval-height,80px) + 32px)}
+.app main{padding-bottom:0}
+.app .sidebar{overflow-y:auto;overscroll-behavior:contain;padding-top:24px}
+.app .sidebar-bottom{flex-shrink:0}
+.app .sidebar .role-picker{flex-shrink:0}
+.app .sidebar .nav-label{margin-top:16px}
+.app .sidebar-note{margin-top:auto;padding-top:22px}
+.app .page-heading{gap:20px;flex-wrap:wrap}
+.app .heading-actions{flex-wrap:wrap;gap:8px;margin-top:0}
+.app .heading-actions .button{height:auto;min-height:40px;white-space:normal}
+.app .page-heading h1{line-height:1.25;overflow-wrap:anywhere}
+.app .topbar{height:auto;min-height:56px;gap:12px;padding-block:10px;flex-wrap:wrap}
+.app .top-actions{flex-wrap:wrap;gap:8px}
+.app .breadcrumb{flex:1;overflow:hidden}
+.app .breadcrumb strong{min-width:0;max-width:220px;text-overflow:ellipsis}
+.app .section-toolbar,.app .toolbar-right,.app .output-chart header{flex-wrap:wrap;gap:10px}
+.app .table-scroll,.app .timeline-scroll{max-width:100%;overscroll-behavior-x:contain}
+.app .modal{max-height:calc(100dvh - 32px);max-width:calc(100vw - 32px);overflow-y:auto;overscroll-behavior:contain}
+.app .modal h2{padding-right:28px;overflow-wrap:anywhere}
+.app .modal-backdrop{padding:16px}
+.app .approval-bar{gap:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.app .approval-bar label{min-width:0;display:flex;gap:8px;flex:1 1 260px}
+.app .approval-bar input{min-width:0;flex:1;width:auto}
+.app .approval-bar button{white-space:normal;height:auto;min-height:38px}
+.app .toast{bottom:calc(var(--approval-height,80px) + 16px);max-width:calc(100vw - 32px)}
+.app footer{flex-wrap:wrap;gap:12px;line-height:1.5}
+.twin-top,.twin-heading{height:auto;min-height:42px;flex-wrap:wrap}
+.twin-top>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.twin-window{flex-wrap:wrap}
+.twin-selection{flex-wrap:wrap;gap:8px}
+.twin-flows>div{flex-wrap:wrap}
+.twin-bottom,.twin-middle,.twin-metrics{min-width:0}
+.navigation-shade{display:none}
+@media(max-width:1100px){
+ .app .sidebar{display:none}
+ .app main{margin-left:0}
+ .app .approval-bar{left:0}
+ .app .mobile-menu{display:inline-flex;flex-shrink:0}
+ .app .sidebar.mobile-open{display:flex;width:min(300px,85vw);padding:24px 20px;z-index:60;height:100dvh}
+ .app .sidebar.mobile-open .brand{font-size:18px;gap:10px}
+ .app .sidebar.mobile-open :is(.brand-sub,.workspace,.nav-label,.sidebar-note,.sidebar-bottom){display:block}
+ .app .sidebar.mobile-open .workspace{display:flex}
+ .app .sidebar.mobile-open nav{margin-top:0}
+ .app .sidebar.mobile-open nav button{font-size:14px;gap:10px}
+ .app .sidebar.mobile-open .sidebar-bottom{margin:20px 0 0;padding:16px 0}
+ .navigation-shade{display:block;position:fixed;inset:0;z-index:59;background:#0009;border:0;backdrop-filter:blur(3px)}
+ .app .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app .role-tasks{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .app .role-tasks button{padding:12px;gap:8px}
+ .app .role-tasks b{display:none}
+ .app .role-desk-heading{flex-direction:column;align-items:flex-start;gap:12px}
+}
+@media(max-width:600px){
+ .app .content{padding:16px 12px calc(var(--approval-height,100px) + 24px)}
+ .app .topbar{padding:10px 12px;position:relative;gap:10px}
+ .app .breadcrumb{flex-basis:100%}
+ .app .breadcrumb strong{display:block;max-width:none}
+ .app .workspace-crumb{max-width:none;white-space:nowrap;font-size:12px}
+ .app .top-actions{width:100%;display:flex;gap:8px}
+ .app .top-actions>.avatar,.app .top-actions>.icon-btn{display:none}
+ .app .top-actions .role-picker.compact{flex:1;justify-content:flex-end}
+ .app .role-picker.compact button{padding:8px;font-size:11px;min-height:38px}
+ .app .role-desk{padding:14px;margin-bottom:20px}
+ .app .role-desk h2{font-size:19px}
+ .app .role-progress{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+ .app .role-tasks{grid-template-columns:1fr;gap:6px;margin-top:12px}
+ .app .role-tasks button{padding:10px 12px;min-height:44px}
+ .app .role-tasks small{display:none}
+ .app .role-tasks b{display:block}
+ .app .heading-actions{width:100%}
+ .app .heading-actions .button{font-size:12px!important;flex:1;min-width:120px}
+ .app .page-heading h1{font-size:25px}
+ .app .section-toolbar{align-items:stretch}
+ .app .toolbar-right{justify-content:space-between;width:100%}
+ .app .toolbar-right [role=combobox]{flex:1;min-width:0;max-width:none}
+ .app .event-strip{align-items:stretch}
+ .app .event-strip .event-button{flex:1 1 100%;min-height:40px;font-size:12px}
+ .app .playback{flex-wrap:wrap}
+ .app .playback .scrubber{order:3;flex:1 1 100%;padding:8px 0 0}
+ .app .playback-time{display:block}
+ .app .approval-bar{position:fixed;padding:10px 12px calc(10px + env(safe-area-inset-bottom));font-size:12px}
+ .app .approval-bar .role-switch{display:none}
+ .app .approval-bar>span{flex:1 1 100%;min-width:0;font-size:12px}
+ .app .approval-bar>button{flex:1;font-size:12px}
+ .app .order-inputs{grid-template-columns:1fr}
+ .app .staff-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .app .staff-inputs input{width:100%;min-width:0}
+ .app .modal-backdrop{padding:8px}
+ .app .modal{max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);padding:24px 16px}
+ .app .modal-footer{gap:12px;flex-wrap:wrap}
+ .app .inventory-details{margin:16px 0}
+ .app .logic-columns,.app .rules-grid{grid-template-columns:1fr}
+ .twin-top{gap:10px;align-items:flex-start}
+ .twin-top>span{flex-basis:100%}
+ .twin-top>b{white-space:normal}
+ .twin-events button{grid-template-columns:65px minmax(0,1fr)}
+ .twin-events span{grid-column:1/-1}
+ .twin-map{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .twin-inspector .detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .twin-model{height:300px}
+}
+@media(pointer:coarse){
+ .app input,.app textarea,.app select{font-size:16px!important}
+ .app button,.app [role=combobox]{min-height:40px;touch-action:manipulation;user-select:none}
+}
+@media(hover:none){.app .role-tasks button:hover{background:#232325}.app button:hover:not(:disabled){filter:none}}
+@media(max-width:600px){
+ .twin-load{grid-template-columns:1fr;gap:8px}
+ .twin-load button{grid-template-columns:90px minmax(0,1fr) 46px;min-height:32px;font-size:12px}
+ .twin-load b{font-size:12px}
+ .twin-map{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .twin-map button{height:36px}
+ .twin-map button span{font-size:10px}
+ .twin-selection{font-size:11px}
+ .twin-key{font-size:11px;gap:10px}
+ .twin-heading>span,.twin-heading>button{font-size:10px}
+}
